@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+/* `dark:` utilities follow the app theme (html[data-theme]) rather than the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/*
+ * ALTREX colour tokens. Utilities resolve to the --altrex-* variables at use-site,
+ * so a nested [data-theme] scope (e.g. video tiles) re-themes its whole subtree.
+ */
+@theme inline {
+  /* Surfaces */
+  --color-canvas-sunken: var(--altrex-canvas-sunken);
+  --color-canvas: var(--altrex-canvas);
+  --color-canvas-inset: var(--altrex-canvas-inset);
+  --color-surface: var(--altrex-surface);
+  --color-surface-alt: var(--altrex-surface-alt);
+  --color-surface-raised: var(--altrex-surface-raised);
+  --color-surface-elevated: var(--altrex-surface-elevated);
+  --color-surface-hover: var(--altrex-surface-hover);
+  --color-overlay: var(--altrex-overlay);
+
+  /* Borders */
+  --color-line: var(--altrex-line);
+  --color-line-strong: var(--altrex-line-strong);
+  --color-line-focus: var(--altrex-line-focus);
+  --color-line-hover: var(--altrex-line-hover);
+  --color-line-emphasis: var(--altrex-line-emphasis);
+
+  /* Text */
+  --color-heading: var(--altrex-heading);
+  --color-foreground: var(--altrex-foreground);
+  --color-muted-foreground: var(--altrex-muted-foreground);
+  --color-dim: var(--altrex-dim);
+  --color-subtle: var(--altrex-subtle);
+  --color-faint: var(--altrex-faint);
+
+  /* Brand & status */
+  --color-brand: var(--altrex-brand);
+  --color-brand-hover: var(--altrex-brand-hover);
+  --color-brand-soft: var(--altrex-brand-soft);
+  --color-recording: var(--altrex-recording);
+  --color-online: var(--altrex-online);
+  --color-success: var(--altrex-success);
+  --color-success-text: var(--altrex-success-text);
+  --color-warning: var(--altrex-warning);
+  --color-caution: var(--altrex-caution);
+  --color-alert: var(--altrex-alert);
+  --color-critical: var(--altrex-critical);
+  --color-critical-hover: var(--altrex-critical-hover);
+  --color-critical-soft: var(--altrex-critical-soft);
+  --color-critical-deep: var(--altrex-critical-deep);
+  --color-critical-surface: var(--altrex-critical-surface);
+  --color-danger-text: var(--altrex-danger-text);
+  --color-danger-text-soft: var(--altrex-danger-text-soft);
+  --color-violet: var(--altrex-violet);
+  --color-violet-soft: var(--altrex-violet-soft);
+  --color-cyan: var(--altrex-cyan);
+
+  /* Legacy names from the original design tokens */
+  --color-bg-base: var(--altrex-canvas);
+  --color-bg-surface: var(--altrex-surface);
+  --color-bg-surface-elevated: var(--altrex-surface-elevated);
+  --color-border-main: var(--altrex-line);
+  --color-border-focus: var(--altrex-line-focus);
+  --color-accent-active: var(--altrex-brand);
+  --color-status-online: var(--altrex-online);
+  --color-status-warning: var(--altrex-warning);
+  --color-status-critical: var(--altrex-critical);
+
+  /* Semantic tokens backing shadcn/ui primitives (select, dialog, dropdown-menu) */
+  --color-popover: var(--altrex-surface);
+  --color-popover-foreground: var(--altrex-foreground);
+  --color-accent: var(--altrex-brand);
+  --color-accent-foreground: #ffffff;
+}
+
+/* Dark — the default ALTREX theme */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --altrex-canvas-sunken: #0a0a0a;
+  --altrex-canvas: #0d0d0d;
+  --altrex-canvas-inset: #0f0f0f;
+  --altrex-surface: #131313;
+  --altrex-surface-alt: #141414;
+  --altrex-surface-raised: #1a1a1a;
+  --altrex-surface-elevated: #1e1e1e;
+  --altrex-surface-hover: #252525;
+  --altrex-overlay: #000000cc;
+
+  --altrex-line: #2a2a2a;
+  --altrex-line-strong: #333333;
+  --altrex-line-focus: #383838;
+  --altrex-line-hover: #3a3a3a;
+  --altrex-line-emphasis: #404040;
+
+  --altrex-heading: #ffffff;
+  --altrex-foreground: #e5e2e1;
+  --altrex-muted-foreground: #a0a3ad;
+  --altrex-dim: #8d90a0;
+  --altrex-subtle: #969aa5;
+  --altrex-faint: #858995;
+
+  --altrex-brand: #2563eb;
+  --altrex-brand-hover: #1d4ed8;
+  --altrex-brand-soft: #b4c5ff;
+  --altrex-recording: #1e4395;
+  --altrex-online: #16a34a;
+  --altrex-success: #22c55e;
+  --altrex-success-text: #34d399;
+  --altrex-warning: #f59e0b;
+  --altrex-caution: #eab308;
+  --altrex-alert: #f97316;
+  --altrex-critical: #e03e3e;
+  --altrex-critical-hover: #c53030;
+  --altrex-critical-soft: #ffb4ab;
+  --altrex-critical-deep: #93000a;
+  --altrex-critical-surface: #1a1010;
+  --altrex-danger-text: #f87171;
+  --altrex-danger-text-soft: #fca5a5;
+  --altrex-violet: #7c3aed;
+  --altrex-violet-soft: #a78bfa;
+  --altrex-cyan: #06b6d4;
+
+  --altrex-scrollbar: #1e1e1e;
+  --altrex-scrollbar-hover: #383838;
+}
+
+/* Light — same structure, status hues deepened to keep text contrast on pale surfaces */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --altrex-canvas-sunken: #eceef1;
+  --altrex-canvas: #f3f4f6;
+  --altrex-canvas-inset: #f6f7f9;
+  --altrex-surface: #ffffff;
+  --altrex-surface-alt: #fbfbfc;
+  --altrex-surface-raised: #f7f8fa;
+  --altrex-surface-elevated: #eef0f3;
+  --altrex-surface-hover: #e6e8ec;
+  --altrex-overlay: #ffffffcc;
+
+  --altrex-line: #dde0e5;
+  --altrex-line-strong: #d0d4da;
+  --altrex-line-focus: #c3c8d0;
+  --altrex-line-hover: #b8bdc6;
+  --altrex-line-emphasis: #aab0ba;
+
+  --altrex-heading: #0d0f12;
+  --altrex-foreground: #1c1e22;
+  --altrex-muted-foreground: #5a5e6b;
+  --altrex-dim: #5f6372;
+  --altrex-subtle: #656a79;
+  --altrex-faint: #6b7080;
+
+  --altrex-brand: #2563eb;
+  --altrex-brand-hover: #1d4ed8;
+  --altrex-brand-soft: #1d4ed8;
+  --altrex-recording: #93b4f2;
+  --altrex-online: #166534;
+  --altrex-success: #15803d;
+  --altrex-success-text: #047857;
+  --altrex-warning: #b45309;
+  --altrex-caution: #a16207;
+  --altrex-alert: #c2410c;
+  --altrex-critical: #c92a2a;
+  --altrex-critical-hover: #a61e1e;
+  --altrex-critical-soft: #b42318;
+  --altrex-critical-deep: #dc2626;
+  --altrex-critical-surface: #fdecec;
+  --altrex-danger-text: #b91c1c;
+  --altrex-danger-text-soft: #991b1b;
+  --altrex-violet: #7c3aed;
+  --altrex-violet-soft: #6d28d9;
+  --altrex-cyan: #0891b2;
+
+  --altrex-scrollbar: #c3c8d0;
+  --altrex-scrollbar-hover: #a3a9b3;
+}
+
+/* Applied briefly by the theme store so a switch fades instead of snapping. */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, fill 200ms ease !important;
+}
+
+@import "@fontsource/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--altrex-canvas);
+    color: var(--altrex-foreground);
+    font-family: var(--font-sans);
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  /* Nested scopes (video tiles) must not inherit the outer theme's text colour. */
+  [data-theme] {
+    color: var(--altrex-foreground);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--altrex-heading);
+  }
+}
+
+@layer utilities {
+  /* Keep dense control layouts compact while making their smallest labels readable. */
+  .text-\[7px\] { font-size: 0.625rem; line-height: 0.875rem; }
+  .text-\[8px\] { font-size: 0.625rem; line-height: 0.875rem; }
+  .text-\[9px\] { font-size: 0.6875rem; line-height: 1rem; }
+  .text-\[10px\] { font-size: 0.75rem; line-height: 1rem; }
+  .text-\[11px\] { font-size: 0.8125rem; line-height: 1.125rem; }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--altrex-scrollbar);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--altrex-scrollbar-hover);
+}

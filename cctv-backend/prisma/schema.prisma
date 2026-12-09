@@ -1,0 +1,168 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  VIEWER
+}
+
+enum NVRType {
+  HIKVISION
+  HIFOCUS
+}
+
+enum NVRStatus {
+  ONLINE
+  OFFLINE
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  role      Role     @default(VIEWER)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  customGrids CustomGrid[]
+
+  @@index([role])
+}
+
+model Station {
+  id        String   @id @default(cuid())
+  name      String
+  city      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  nvrs NVR[]
+
+  @@unique([name, city])
+}
+
+model GeographicArea {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model NVR {
+  id        String  @id @default(cuid())
+  stationId String
+  station   Station @relation(fields: [stationId], references: [id], onDelete: Cascade)
+
+  type     NVRType
+  name     String
+  ip       String
+  rtspPort Int     @default(554)
+  httpPort Int     @default(80)
+  username String
+  password String // AES-256 encrypted
+
+  status       NVRStatus @default(OFFLINE)
+  lastSeenAt   DateTime?
+  offlineSince DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  cameras         Camera[]
+  customGridCells CustomGridCell[]
+}
+
+model Camera {
+  id    String @id @default(cuid())
+  nvrId String
+  nvr   NVR    @relation(fields: [nvrId], references: [id], onDelete: Cascade)
+
+  channel  Int
+  name     String
+  areaTag  String?
+  isActive Boolean @default(true)
+
+  isOnline     Boolean   @default(false)
+  lastSeenAt   DateTime?
+  offlineSince DateTime?
+  protocol     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([nvrId, channel])
+}
+
+// ── Custom camera grids ──────────────────────────────────────────────────────
+// A user's saved live-view layout. Cells may hold cameras from ANY station.
+// A cell points at (nvrId, channel) — stable even if the Camera row is
+// re-created by discovery. Station details are resolved through the NVR.
+model CustomGrid {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  name   String
+  layout String // '1x1' | '2x2' | '3x3' | '4x4'
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  cells CustomGridCell[]
+
+  @@unique([userId, name])
+  @@index([userId])
+}
+
+model CustomGridCell {
+  id     String     @id @default(cuid())
+  gridId String
+  grid   CustomGrid @relation(fields: [gridId], references: [id], onDelete: Cascade)
+
+  position Int // 0-based cell index in the layout
+  nvrId    String
+  nvr      NVR    @relation(fields: [nvrId], references: [id], onDelete: Cascade)
+  channel  Int
+
+  @@unique([gridId, position])
+  @@unique([gridId, nvrId, channel])
+  @@index([nvrId])
+}
+
+model AuditLog {
+  id           String  @id @default(cuid())
+  userId       String?
+  userEmail    String?
+  action       String
+  resourceType String
+  resourceId   String?
+
+  oldValues Json?
+  newValues Json?
+
+  ipAddress String?
+  userAgent String?
+  requestId String?
+
+  // API Request Specific
+  userRole     String?
+  method       String?
+  route        String?
+  url          String?
+  statusCode   Int?
+  responseTime Int?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([resourceType, resourceId])
+  @@index([action])
+  @@index([createdAt(sort: Desc)])
+}

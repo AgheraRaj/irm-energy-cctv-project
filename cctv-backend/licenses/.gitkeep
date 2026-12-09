@@ -1,0 +1,2 @@
+# Place your IRM Energy license file (*.irm-license) in this folder.
+# The application will automatically detect and validate it on startup.

@@ -1,0 +1,45 @@
+api: yes
+apiAddress: 0.0.0.0:9997
+
+# Extend read/write timeouts so NVR recordings don't disconnect mid-stream
+readTimeout: 600s
+writeTimeout: 600s
+
+authInternalUsers:
+  - user: any
+    pass: ""
+    permissions:
+      - action: publish
+      - action: read
+      - action: playback
+      - action: api
+      - action: metrics
+      - action: pprof
+
+rtsp: yes
+rtspAddress: 0.0.0.0:8554
+
+webrtc: yes
+webrtcAddress: 0.0.0.0:8889
+webrtcLocalUDPAddress: 0.0.0.0:8189
+webrtcLocalTCPAddress: 0.0.0.0:8189
+webrtcIPsFromInterfaces: yes
+webrtcAdditionalHosts:
+  - 192.168.6.202
+  - 192.168.1.5
+  - 192.168.1.26
+  - 192.168.1.56
+  - 127.0.0.1
+webrtcICEServers2:
+  - url: stun:stun.l.google.com:19302
+
+pathDefaults:
+  sourceOnDemand: yes
+  sourceOnDemandStartTimeout: 600s
+  sourceOnDemandCloseAfter: 600s
+  
+hls: yes
+hlsAddress: 0.0.0.0:8888
+hlsAlwaysRemux: yes
+hlsSegmentDuration: 4s
+hlsSegmentMaxSize: 50MB

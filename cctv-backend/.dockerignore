@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+*.log
+
+# Secrets — never send env files to the build context
+.env
+.env.*
+
+# Windows binary, unusable in the Linux image and ~60 MB of build context
+*.exe
+
+repomix-output.json

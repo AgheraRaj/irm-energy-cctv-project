@@ -1,0 +1,20 @@
+services:
+  backend:
+    container_name: cctv-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    ports:
+      - "3000:3000"
+      - "8554:8554"
+      - "1935:1935"
+      - "8888:8888"
+      - "8889:8889"
+      - "8189:8189/udp"
+      - "8189:8189/tcp"
+      - "9997:9997"
+    volumes:
+      - ./mediamtx.yml:/app/mediamtx.yml

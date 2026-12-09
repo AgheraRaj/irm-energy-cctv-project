@@ -1,0 +1,43 @@
+services:
+  backend:
+    container_name: cctv-app
+    build:
+      context: ./cctv-backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ./cctv-backend/.env.docker
+    ports:
+      - "3000:3000"
+      - "8554:8554"
+      - "1935:1935"
+      - "8888:8888"
+      - "8889:8889"
+      - "8189:8189/udp"
+      - "8189:8189/tcp"
+      - "9997:9997"
+    volumes:
+      - ./cctv-backend/mediamtx.yml:/app/mediamtx.yml
+      - ./cctv-backend/licenses:/app/licenses
+
+  frontend:
+    container_name: cctv-frontend
+    restart: unless-stopped
+    build:
+      context: ./cctv-frontend
+      dockerfile: Dockerfile
+      target: dev
+      args:
+        VITE_API_BASE_URL: http://192.168.1.56:3000/api
+    environment:
+      NODE_ENV: development
+      VITE_API_BASE_URL: http://192.168.1.56:3000/api
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./cctv-frontend/src:/usr/src/app/src
+      - ./cctv-frontend/public:/usr/src/app/public
+      - ./cctv-frontend/index.html:/usr/src/app/index.html
+      - ./cctv-frontend/tsconfig.app.json:/usr/src/app/tsconfig.app.json
+    depends_on:
+      - backend

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+
+# Windows binary: download it from the MediaMTX releases page instead of committing it
+*.exe
+
+repomix-output.json
+
+# License files (customer-specific — do not commit to shared repos)
+licenses/*.irm-license
+
+# License generator script contains the RSA private key — NEVER ship to customers
+scripts/generate-license.mjs
