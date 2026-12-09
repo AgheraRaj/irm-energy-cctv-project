@@ -28,10 +28,10 @@ services:
       dockerfile: Dockerfile
       target: dev
       args:
-        VITE_API_BASE_URL: http://192.168.1.56:3000/api
+        VITE_API_BASE_URL: http://192.168.1.5:3000/api
     environment:
       NODE_ENV: development
-      VITE_API_BASE_URL: http://192.168.1.56:3000/api
+      VITE_API_BASE_URL: http://192.168.1.5:3000/api
     ports:
       - "5173:5173"
     volumes:
